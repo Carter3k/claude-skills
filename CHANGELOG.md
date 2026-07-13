@@ -5,6 +5,18 @@ All notable changes to the Claude Skills Library will be documented in this file
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.10.4] — voicebox: local voice-cloning MCP integration for Claude Code
+
+### Added
+
+- **`engineering/voicebox`** — new single-skill plugin integrating with [Voicebox](https://github.com/jamiepine/voicebox), a third-party, open-source voice-cloning/TTS/dictation desktop app that ships its own MCP server (`http://127.0.0.1:17493/mcp`). This plugin does not bundle, fork, or reproduce Voicebox — it wraps the documented MCP contract:
+  - Bundled `.mcp.json` for one-command setup (matches the `project-management/` Atlassian bundling precedent).
+  - `scripts/mcp_setup_check.py` — validates a `claude mcp add` command or `.mcp.json` entry; hard-fails a non-loopback host (Voicebox 0.5.x ships no built-in authentication) with an optional `--live` best-effort reachability check.
+  - `scripts/speak_summary.py` — strips markdown to spoken-friendly prose, enforces a length ceiling, and refuses to emit a `voicebox.speak` payload for text that still looks like a credential after stripping.
+  - `scripts/voice_binding_helper.py` — slugifies a client name into a header-safe `client_id` and emits the matching config snippet for Claude Code / Cursor / Windsurf / VS Code / the stdio fallback.
+  - 3 reference docs (MCP tool schemas, security model + client setup, when-to-speak workflow patterns), `cs-voicebox-operator` agent, `/cs:voicebox` command (`setup` / `speak` / `bind` subcommands).
+- Marketplace + counters: 78 → 79 plugins, 345 → 346 skills, 579 → 582 Python tools, 705 → 708 references, 93 → 94 agents, 99 → 100 commands.
+
 ## [Unreleased] — newgen audit follow-up: P0 fixes, path sweep, CI guards
 
 ### Deprecated / Removed Skills (migration notes)

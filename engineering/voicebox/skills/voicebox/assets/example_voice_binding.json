@@ -1,0 +1,19 @@
+{
+  "_comment": "Example output shape from voice_binding_helper.py — not a live config. Paste the 'snippet' field into your MCP client config, then bind client_id to a voice profile in Voicebox -> Settings -> MCP.",
+  "client_id": "claude-code",
+  "client_type": "cursor",
+  "problems": [],
+  "snippet_kind": "json",
+  "snippet": {
+    "mcpServers": {
+      "voicebox": {
+        "url": "http://127.0.0.1:17493/mcp",
+        "headers": {
+          "X-Voicebox-Client-Id": "claude-code"
+        }
+      }
+    }
+  },
+  "verdict": "READY",
+  "next_step": "Voicebox -> Settings -> MCP -> bind this client_id to a voice profile"
+}
