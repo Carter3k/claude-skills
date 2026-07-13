@@ -1,0 +1,19 @@
+{
+  "name": "voicebox",
+  "description": "Local voice-notification integration for Voicebox (github.com/jamiepine/voicebox), an open-source voice-cloning, text-to-speech, and dictation desktop app with a built-in MCP server. Ships: (1) a bundled .mcp.json for one-command setup, (2) 3 stdlib Python tools (setup/security validator against Voicebox's loopback-only trust model, markdown-to-spoken-text payload builder that refuses to speak credential-shaped content, per-client voice-binding config generator), (3) 3 reference docs citing 5-6 sources each (MCP tool schemas, security and client setup, when-to-speak workflow patterns), (4) cs-voicebox-operator persona agent + /cs:voicebox slash command. Voicebox itself is a third-party open-source project — not bundled, forked, or reproduced here.",
+  "version": "2.10.4",
+  "author": {
+    "name": "Alireza Rezvani",
+    "url": "https://alirezarezvani.com"
+  },
+  "homepage": "https://github.com/alirezarezvani/claude-skills/tree/main/engineering/voicebox",
+  "repository": "https://github.com/alirezarezvani/claude-skills",
+  "license": "MIT",
+  "skills": [
+    "./skills/voicebox"
+  ],
+  "attribution": {
+    "integrates_with": "https://github.com/jamiepine/voicebox",
+    "integration_note": "Documents and validates the officially published Voicebox MCP server contract (docs.voicebox.sh/overview/mcp-server). No Voicebox source code is bundled or derived here — this plugin ships setup validation, a safe speak-payload builder, and config generation only."
+  }
+}

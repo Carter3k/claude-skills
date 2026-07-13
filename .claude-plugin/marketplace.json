@@ -4,12 +4,12 @@
     "name": "Alireza Rezvani",
     "url": "https://alirezarezvani.com"
   },
-  "description": "346 production-ready skill packages for Claude AI across 17 domains: engineering advanced (78, incl. v2.9.0 workflow-builder for Claude Code Workflow-tool authoring), engineering core (51), marketing (46 — incl. AEO/Answer Engine Optimization), c-level advisory (66), product (17), regulatory/QMS (18), compliance-os (9), project management (9), business growth (5), finance (4), productivity (6), marketing top-level (1), research (8), research-ops (5, v2.9.0), business-operations (7), commercial (8), and markdown-html (5, v2.10.3 — markdown-to-interactive-HTML converter complete: orchestrator + design-system + md-document long-form + md-review code-review + md-slides slide-deck). Includes 579 Python tools, 701 reference documents, 93 agents, 99 slash commands across 78 marketplace plugins.",
+  "description": "346 production-ready skill packages for Claude AI across 17 domains: engineering advanced (79, incl. v2.10.4 voicebox local voice-cloning MCP integration), engineering core (51), marketing (46 — incl. AEO/Answer Engine Optimization), c-level advisory (66), product (17), regulatory/QMS (18), compliance-os (9), project management (9), business growth (5), finance (4), productivity (6), marketing top-level (1), research (8), research-ops (5, v2.9.0), business-operations (7), commercial (8), and markdown-html (5, v2.10.3 — markdown-to-interactive-HTML converter complete: orchestrator + design-system + md-document long-form + md-review code-review + md-slides slide-deck). Includes 582 Python tools, 708 reference documents, 94 agents, 100 slash commands across 79 marketplace plugins.",
   "homepage": "https://github.com/alirezarezvani/claude-skills",
   "repository": "https://github.com/alirezarezvani/claude-skills",
   "metadata": {
-    "description": "345 production-ready skills across 17 domains (engineering, engineering-core, marketing, product, c-level, compliance-os, project management, RA/QM, business growth, finance, productivity, marketing top-level, research, research-ops, business-operations, commercial, markdown-html, plus standards). 579 Python tools, 705 reference guides, 93 agents (cs-* + personas), 99 slash commands across 78 marketplace plugins. v2.10.3 completes the markdown-html domain with md-slides — slide-deck converter (arrow-key / Space / PgDn / Home/End / P keyboard navigation + presenter mode with split-view clock + speaker notes + next-slide preview + URL-hash deep linking like #3 for direct slide jumps + @media print page-per-slide for browser-native PDF export). Reuses md-document's markdown parser; vanilla JS only (no framework runtime); Prism.js opt-in via --syntax. Joins md-review (v2.10.2 code-review converter), md-document (v2.10.1 long-form converter), and the v2.10.0 foundation (orchestrator + design-system). Compatible with Claude Code, Codex CLI, Gemini CLI, Cursor, OpenClaw, Hermes Agent, Mistral Vibe, and 5 more coding agents.",
-    "version": "2.10.3"
+    "description": "346 production-ready skills across 17 domains (engineering, engineering-core, marketing, product, c-level, compliance-os, project management, RA/QM, business growth, finance, productivity, marketing top-level, research, research-ops, business-operations, commercial, markdown-html, plus standards). 582 Python tools, 708 reference guides, 94 agents (cs-* + personas), 100 slash commands across 79 marketplace plugins. v2.10.4 adds voicebox — a local voice-notification integration for the third-party Voicebox app (voice cloning + TTS + dictation), wrapping its documented MCP server contract with a loopback-only setup validator, a speak-payload builder that refuses credential-shaped text, and per-client config generation. v2.10.3 completed the markdown-html domain with md-slides — slide-deck converter (arrow-key / Space / PgDn / Home/End / P keyboard navigation + presenter mode with split-view clock + speaker notes + next-slide preview + URL-hash deep linking like #3 for direct slide jumps + @media print page-per-slide for browser-native PDF export). Reuses md-document's markdown parser; vanilla JS only (no framework runtime); Prism.js opt-in via --syntax. Joins md-review (v2.10.2 code-review converter), md-document (v2.10.1 long-form converter), and the v2.10.0 foundation (orchestrator + design-system). Compatible with Claude Code, Codex CLI, Gemini CLI, Cursor, OpenClaw, Hermes Agent, Mistral Vibe, and 5 more coding agents.",
+    "version": "2.10.4"
   },
   "plugins": [
     {
@@ -1669,6 +1669,26 @@
         "collab-proof"
       ],
       "category": "engineering"
+    },
+    {
+      "name": "voicebox",
+      "source": "./engineering/voicebox",
+      "description": "Local voice-notification integration for Voicebox (github.com/jamiepine/voicebox), an open-source voice-cloning, text-to-speech, and dictation desktop app with a built-in MCP server. Ships a bundled .mcp.json for one-command setup, 3 stdlib Python tools (setup/security validator enforcing Voicebox's loopback-only trust model, markdown-to-spoken-text payload builder that refuses to speak credential-shaped content, per-client voice-binding config generator), 3 reference docs, and a cs-voicebox-operator agent + /cs:voicebox command. Voicebox itself is a third-party project — not bundled or forked here.",
+      "version": "2.10.4",
+      "author": {
+        "name": "Alireza Rezvani"
+      },
+      "keywords": [
+        "voicebox",
+        "voice",
+        "text-to-speech",
+        "tts",
+        "mcp",
+        "dictation",
+        "voice-cloning",
+        "notifications"
+      ],
+      "category": "development"
     }
   ]
 }
